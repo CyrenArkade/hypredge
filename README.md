@@ -13,7 +13,7 @@ Valid edges are `top`, `bottom`, `left`, `right`.
 This will be made into a dispatcher once [this issue](https://github.com/hyprwm/Hyprland/discussions/14451) is fixed.
 
 ### Window Rule
-Adds the effect `hypredge_ignore_constraints [on|off]`.  
+Adds the effect `hypredge_ignore_constraints [true|false]`.  
 By default, hypredge will not trigger edge effects if the mouse is constrained. This overrides that, allowing edge effects to always trigger.
 
 ### Example config
@@ -47,7 +47,7 @@ if hl.plugin.hypredge ~= nil then
   -- Normally, it constrains the mouse meaning edge effects do not fire.
   hl.window_rule({
     match = { title = "FINAL FANTASY XIV" },
-    hypredge_ignore_constraints = "on",
+    hypredge_ignore_constraints = true,
   })
 end
 ```

@@ -1,3 +1,6 @@
+#include <hyprland/src/config/values/types/BoolValue.hpp>
+#include <hyprland/src/plugins/PluginAPI.hpp>
+#include <memory>
 #define WLR_USE_UNSTABLE
 
 #include <hyprland/src/includes.hpp>
@@ -138,7 +141,7 @@ void onMouseMove(const Vector2D pos) {
     if (
         window
         && (!window->m_ruleApplicator->m_otherProps.props.contains(g_state.ignoreConstraintRuleIdx)
-            || window->m_ruleApplicator->m_otherProps.props[g_state.ignoreConstraintRuleIdx]->effect != "on")
+            || window->m_ruleApplicator->m_otherProps.props[g_state.ignoreConstraintRuleIdx]->value.parsed->asInt())
         && g_pInputManager->isConstrained()
     )
         return;
@@ -171,7 +174,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
         throw std::runtime_error("[hs] Version mismatch");
     }
 
-    g_state.ignoreConstraintRuleIdx = Desktop::Rule::windowEffects()->registerEffect("hypredge_ignore_constraints");
+    g_state.ignoreConstraintRuleIdx = HyprlandAPI::addWindowEffect(PHANDLE, "hypredge_ignore_constraints", makeShared<Config::Values::CBoolValue>("hypredge_ignore_constraints", "", false));
     g_state.config.corner_barrier = makeShared<Config::Values::CIntValue>("plugin:hypredge:corner_barrier", "Barrier around corners preventing edges from activating.", 100);
 
     HyprlandAPI::addConfigValueV2(PHANDLE, g_state.config.corner_barrier);
@@ -185,6 +188,5 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     return {"hypredge", "Trigger dispatchers on screen edges", "CyrenArkade", "0.1"};
 }
 
-APICALL EXPORT void PLUGIN_EXIT() {
-    Desktop::Rule::windowEffects()->unregisterEffect(g_state.ignoreConstraintRuleIdx);
-}
+APICALL EXPORT void PLUGIN_EXIT() {}
+
