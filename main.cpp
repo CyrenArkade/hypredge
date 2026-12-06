@@ -1,6 +1,5 @@
 #include <hyprland/src/config/values/types/BoolValue.hpp>
 #include <hyprland/src/plugins/PluginAPI.hpp>
-#include <memory>
 #define WLR_USE_UNSTABLE
 
 #include <hyprland/src/includes.hpp>
@@ -23,6 +22,13 @@
 extern "C" {
 #include <lua.h>
 #include <lauxlib.h>
+}
+
+// For debugging, because hyprland notifications are broken for me :3
+template<class ... Args>
+void notify(const char* fmt, Args&& ... args) {
+    // HyprlandAPI::addNotification(PHANDLE, std::vformat(fmt, std::make_format_args(args...)), CHyprColor{1.0, 0.2, 0.2, 1.0}, 3000);
+    HyprlandAPI::invokeHyprctlCommand("dispatch", std::format("hl.dsp.exec_cmd(\"notify-send -t 3000 '{}'\")", std::vformat(fmt, std::make_format_args(args...))));
 }
 
 int defineEdgeEffect(lua_State* L) {
@@ -120,7 +126,7 @@ std::optional<eEdge> getEdge(const Vector2D localPos, const Vector2D monitorSize
 }
 
 void onMouseMove(const Vector2D pos) {
-    
+
     auto monitor = State::monitorState()->query().vec(pos).run();
     auto window = Desktop::focusState()->window();
     auto localPos = pos - monitor->m_position;
@@ -141,7 +147,7 @@ void onMouseMove(const Vector2D pos) {
     if (
         window
         && (!window->m_ruleApplicator->m_otherProps.props.contains(g_state.ignoreConstraintRuleIdx)
-            || window->m_ruleApplicator->m_otherProps.props[g_state.ignoreConstraintRuleIdx]->value.parsed->asInt())
+            || !window->m_ruleApplicator->m_otherProps.props[g_state.ignoreConstraintRuleIdx]->value.parsed->asInt())
         && g_pInputManager->isConstrained()
     )
         return;
@@ -178,7 +184,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     g_state.config.corner_barrier = makeShared<Config::Values::CIntValue>("plugin:hypredge:corner_barrier", "Barrier around corners preventing edges from activating.", 100);
 
     HyprlandAPI::addConfigValueV2(PHANDLE, g_state.config.corner_barrier);
-    
+
     HyprlandAPI::addLuaFunction(PHANDLE, "hypredge", "edge_effect", defineEdgeEffect);
     HyprlandAPI::addLuaFunction(PHANDLE, "hypredge", "move_cursor_to_edge", moveCursorToEdge);
 
