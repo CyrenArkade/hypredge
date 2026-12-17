@@ -7,7 +7,7 @@
 #include <hyprland/src/Compositor.hpp>
 #include <hyprland/src/helpers/MiscFunctions.hpp>
 #include <hyprland/src/pointer/PointerManager.hpp>
-#include <hyprland/src/managers/input/InputManager.hpp>
+#include <hyprland/src/input/InputManager.hpp>
 #include <hyprland/src/desktop/state/FocusState.hpp>
 #include <hyprland/src/event/EventBus.hpp>
 #include <hyprland/src/state/MonitorState.hpp>
@@ -148,7 +148,7 @@ void onMouseMove(const Vector2D pos) {
         window
         && (!window->m_ruleApplicator->m_otherProps.props.contains(g_state.ignoreConstraintRuleIdx)
             || !window->m_ruleApplicator->m_otherProps.props[g_state.ignoreConstraintRuleIdx]->value.parsed->asInt())
-        && g_pInputManager->isConstrained()
+        && Input::mgr()->isConstrained()
     )
         return;
 
