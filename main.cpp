@@ -1,21 +1,15 @@
-#include <hyprland/src/config/values/types/BoolValue.hpp>
-#include <hyprland/src/plugins/PluginAPI.hpp>
 #define WLR_USE_UNSTABLE
 
 #include <hyprland/src/includes.hpp>
 
-#include <hyprland/src/Compositor.hpp>
-#include <hyprland/src/helpers/MiscFunctions.hpp>
-#include <hyprland/src/pointer/PointerManager.hpp>
-#include <hyprland/src/input/InputManager.hpp>
-#include <hyprland/src/desktop/state/FocusState.hpp>
+#include <hyprland/src/config/lua/LuaCaller.hpp>
+#include <hyprland/src/config/lua/bindings/LuaBindingsInternal.hpp>
+#include <hyprland/src/desktop/view/window/Window.hpp>
 #include <hyprland/src/event/EventBus.hpp>
+#include <hyprland/src/input/InputManager.hpp>
+#include <hyprland/src/pointer/PointerManager.hpp>
 #include <hyprland/src/state/MonitorState.hpp>
 #include <hyprutils/string/VarList.hpp>
-#include <hyprland/src/config/lua/bindings/LuaBindingsInternal.hpp>
-#include <hyprland/src/config/lua/LuaCaller.hpp>
-#include <hyprland/src/config/lua/LuaEventHandler.hpp>
-#include <hyprland/src/config/lua/LuaRef.hpp>
 
 #include "globals.hpp"
 
